@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="VoiceLink - Özel sesli sohbet uygulaması">
+    <title>VoiceLink | Sesli Sohbet</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- ===== GİRİŞ EKRANI ===== -->
+    <div id="login-screen" class="screen active">
+        <div class="login-container">
+            <!-- Arka plan efektleri -->
+            <div class="bg-orbs">
+                <div class="orb orb-1"></div>
+                <div class="orb orb-2"></div>
+                <div class="orb orb-3"></div>
+            </div>
+
+            <div class="login-card">
+                <div class="logo-section">
+                    <div class="logo-icon">
+                        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="32" cy="32" r="30" stroke="url(#logoGrad)" stroke-width="2.5" fill="none"/>
+                            <path d="M20 28C20 23.5817 23.5817 20 28 20H36C40.4183 20 44 23.5817 44 28V32C44 36.4183 40.4183 40 36 40H28C23.5817 40 20 36.4183 20 32V28Z" fill="url(#logoGrad)" opacity="0.15"/>
+                            <path d="M32 22V42M32 22C29 22 24 24 24 28V36C24 38 26 40 28 40M32 22C35 22 40 24 40 28V36C40 38 38 40 36 40" stroke="url(#logoGrad)" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M26 30H38" stroke="url(#logoGrad)" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+                            <path d="M27 34H37" stroke="url(#logoGrad)" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+                            <circle cx="32" cy="46" r="2" fill="url(#logoGrad)" opacity="0.8"/>
+                            <line x1="32" y1="42" x2="32" y2="44" stroke="url(#logoGrad)" stroke-width="2" stroke-linecap="round"/>
+                            <defs>
+                                <linearGradient id="logoGrad" x1="0" y1="0" x2="64" y2="64">
+                                    <stop offset="0%" stop-color="#a855f7"/>
+                                    <stop offset="100%" stop-color="#6366f1"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <h1 class="logo-text">VoiceLink</h1>
+                    <p class="logo-subtitle">Özel Sesli Sohbet</p>
+                </div>
+
+                <form id="login-form" autocomplete="off">
+                    <div class="input-group">
+                        <label for="username-input">Kullanıcı Adı</label>
+                        <div class="input-wrapper">
+                            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                            <input type="text" id="username-input" placeholder="Adını gir..." required maxlength="20" autocomplete="off">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="password-input">Oda Şifresi</label>
+                        <div class="input-wrapper">
+                            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                            </svg>
+                            <input type="password" id="password-input" placeholder="Şifreyi gir..." required autocomplete="off">
+                            <button type="button" id="toggle-password" class="toggle-pass-btn" aria-label="Şifreyi göster">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="join-btn" class="btn-primary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+                            <polyline points="10 17 15 12 10 7"/>
+                            <line x1="15" y1="12" x2="3" y2="12"/>
+                        </svg>
+                        <span>Odaya Katıl</span>
+                    </button>
+                </form>
+
+                <div id="login-error" class="error-message" style="display: none;"></div>
+
+                <div class="login-footer">
+                    <div class="status-dot"></div>
+                    <span>Sunucu bağlantısı kontrol ediliyor...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== SOHBET ODASI ===== -->
+    <div id="room-screen" class="screen">
+        <div class="room-container">
+            <!-- Üst bar -->
+            <header class="room-header">
+                <div class="header-left">
+                    <div class="room-logo-mini">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                            <line x1="12" y1="19" x2="12" y2="23"/>
+                            <line x1="8" y1="23" x2="16" y2="23"/>
+                        </svg>
+                    </div>
+                    <div class="header-info">
+                        <h2>VoiceLink</h2>
+                        <span id="connection-status" class="conn-status connecting">Bağlanıyor...</span>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div id="ping-display" class="ping-badge" title="Gecikme">
+                        <span class="ping-value">--</span>ms
+                    </div>
+                    <button id="stats-toggle" class="btn-icon" title="İnternet Kullanımı">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 20V10M18 20V4M6 20v-4"/>
+                        </svg>
+                    </button>
+                    <button id="leave-btn" class="btn-icon btn-danger" title="Odadan Ayrıl">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                            <polyline points="16 17 21 12 16 7"/>
+                            <line x1="21" y1="12" x2="9" y2="12"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Bant Genişliği İstatistikleri Paneli -->
+                <div id="stats-panel" class="stats-panel" style="display:none;">
+                    <div class="stats-row">
+                        <div class="stat-item">
+                            <span class="stat-label">↑ Gönderme</span>
+                            <span id="stat-upload" class="stat-value">0 KB/s</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">↓ Alma</span>
+                            <span id="stat-download" class="stat-value">0 KB/s</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">📊 Toplam</span>
+                            <span id="stat-total" class="stat-value">0 KB</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">⏱ Süre</span>
+                            <span id="stat-duration" class="stat-value">0:00</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">🎵 Codec</span>
+                            <span id="stat-codec" class="stat-value">--</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">📉 Kayıp</span>
+                            <span id="stat-loss" class="stat-value">0</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Kullanıcı kartları -->
+            <main class="users-area">
+                <div id="users-grid" class="users-grid">
+                    <!-- Kullanıcı kartları dinamik olarak eklenir -->
+                </div>
+
+                <!-- Bekleme mesajı -->
+                <div id="waiting-message" class="waiting-msg">
+                    <div class="waiting-animation">
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                    </div>
+                    <p>Diğer kişi bekleniyor...</p>
+                    <span class="waiting-sub">Kuzenine ngrok linkini ve şifreyi gönder</span>
+                </div>
+            </main>
+
+            <!-- Alt kontrol barı -->
+            <footer class="controls-bar">
+                <div class="controls-left">
+                    <button id="mic-toggle" class="ctrl-btn" title="Mikrofon Aç/Kapat">
+                        <svg class="mic-on-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                            <line x1="12" y1="19" x2="12" y2="23"/>
+                            <line x1="8" y1="23" x2="16" y2="23"/>
+                        </svg>
+                        <svg class="mic-off-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;">
+                            <line x1="1" y1="1" x2="23" y2="23"/>
+                            <path d="M9 9v3a3 3 0 0 0 5.12 2.12M15 9.34V4a3 3 0 0 0-5.94-.6"/>
+                            <path d="M17 16.95A7 7 0 0 1 5 12v-2m14 0v2c0 .76-.13 1.49-.35 2.17"/>
+                            <line x1="12" y1="19" x2="12" y2="23"/>
+                            <line x1="8" y1="23" x2="16" y2="23"/>
+                        </svg>
+                    </button>
+
+                    <!-- Mikrofon Seviyesi -->
+                    <div class="mic-gain-control">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="mic-gain-icon">
+                            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                        </svg>
+                        <input type="range" id="mic-gain-slider" min="0" max="200" value="100" class="volume-slider mic-slider" title="Mikrofon Seviyesi">
+                        <span id="mic-gain-value" class="gain-value">100%</span>
+                    </div>
+
+                    <button id="speaker-toggle" class="ctrl-btn" title="Hoparlör Aç/Kapat">
+                        <svg class="speaker-on-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                        </svg>
+                        <svg class="speaker-off-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                            <line x1="23" y1="9" x2="17" y2="15"/>
+                            <line x1="17" y1="9" x2="23" y2="15"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Push to Talk -->
+                <div class="controls-center">
+                    <div class="ptt-container">
+                        <button id="ptt-btn" class="ptt-button" title="Basılı tut: Konuş (Space)">
+                            <div class="ptt-ring"></div>
+                            <div class="ptt-inner">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                                </svg>
+                            </div>
+                        </button>
+                        <span class="ptt-label">Basılı Tut & Konuş</span>
+                        <span class="ptt-key">SPACE</span>
+                    </div>
+                </div>
+
+                <div class="controls-right">
+                    <div class="mode-switch">
+                        <label class="switch" title="Sürekli Mikrofon Modu">
+                            <input type="checkbox" id="always-on-toggle">
+                            <span class="switch-slider"></span>
+                        </label>
+                        <span class="switch-label">Sürekli Mod</span>
+                    </div>
+
+                    <!-- Ses Kalitesi -->
+                    <div class="quality-control">
+                        <select id="quality-select" class="quality-select" title="Ses Kalitesi (Bant Genişliği)">
+                            <option value="ekonomik">💰 Ekonomik (12kbps ~5MB/sa)</option>
+                            <option value="dusuk">📉 Düşük (16kbps ~7MB/sa)</option>
+                            <option value="normal" selected>🎤 Normal (24kbps ~10MB/sa)</option>
+                            <option value="yuksek">🎧 Yüksek (32kbps ~14MB/sa)</option>
+                            <option value="ultra">💎 Ultra (64kbps ~28MB/sa)</option>
+                        </select>
+                    </div>
+
+                    <div class="volume-control">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="vol-icon">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                        </svg>
+                        <input type="range" id="volume-slider" min="0" max="100" value="100" class="volume-slider" title="Ses Seviyesi">
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Bildirim toast -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Audio elements -->
+    <audio id="remote-audio" autoplay></audio>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/audio.js"></script>
+    <script src="/js/webrtc.js"></script>
+    <script src="/js/ui.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>
